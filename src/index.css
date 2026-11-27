@@ -516,6 +516,7 @@ ul {
 
 .map-toolbar {
   display: flex;
+  margin-top: clamp(16px, 2.4vw, 24px);
   margin-bottom: 16px;
   flex-wrap: wrap;
   align-items: center;

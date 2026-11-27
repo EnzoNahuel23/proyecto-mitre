@@ -124,6 +124,25 @@ function App() {
             </div>
           </div>
 
+          <div className="passport-teaser">
+            <div className="passport-teaser__icon" aria-hidden="true">
+              🛂
+            </div>
+            <div className="passport-teaser__text">
+              <h2 className="passport-teaser__title">Tu pasaporte de visitante</h2>
+              <p className="passport-teaser__sub">
+                Elegí tu personaje y llevate una foto con tus {completed.length} medallas.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn--huge"
+              onClick={() => goTo('passport')}
+            >
+              {savedPassport ? '🎓 Ver mi credencial' : '🎓 Crear mi credencial'}
+            </button>
+          </div>
+
           <div className="map-toolbar">
             <h2 className="map-toolbar__title">🗺️ El mapa de la aventura</h2>
             <span className="progress-pill">🏅 {completed.length}/4 medallas</span>
@@ -194,24 +213,6 @@ function App() {
             </button>
           </div>
 
-          <div className="passport-teaser">
-            <div className="passport-teaser__icon" aria-hidden="true">
-              🛂
-            </div>
-            <div className="passport-teaser__text">
-              <h2 className="passport-teaser__title">Tu pasaporte de visitante</h2>
-              <p className="passport-teaser__sub">
-                Elegí tu personaje y llevate una foto con tus {completed.length} medallas.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="btn btn--huge"
-              onClick={() => goTo('passport')}
-            >
-              {savedPassport ? '🎓 Ver mi credencial' : '🎓 Crear mi credencial'}
-            </button>
-          </div>
         </section>
       </main>
 
