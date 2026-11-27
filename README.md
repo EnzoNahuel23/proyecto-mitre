@@ -4,6 +4,8 @@ Proyecto interactivo para la feria del **Colegio Bartolomé Mitre**, pensado par
 
 **Docente a cargo:** Enzo Nahuel Carnero
 
+**Repositorio:** https://github.com/EnzoNahuel23/proyecto-mitre
+
 ## ¿Qué incluye?
 
 - 🗺️ **Mapa de la aventura** con 4 estaciones y botones gigantes «¡JUGAR!».
@@ -64,7 +66,7 @@ git init
 git add .
 git commit -m "Mundo Digital de Sala Azul"
 git branch -M main
-git remote add origin https://github.com/TU_USUARIO/proyecto-mitre.git
+git remote add origin https://github.com/EnzoNahuel23/proyecto-mitre.git
 git push -u origin main
 ```
 
