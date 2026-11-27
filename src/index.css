@@ -726,6 +726,102 @@ ul {
   color: var(--ink);
 }
 
+.sintesis-teaser {
+  background: linear-gradient(120deg, var(--blue), var(--green));
+}
+
+.sintesis-teaser .btn {
+  background: var(--white);
+  color: var(--blue-dark);
+}
+
+/* ---------- Síntesis anual ---------- */
+.sintesis-meta {
+  display: flex;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sintesis-meta .status-pill strong {
+  color: var(--blue-dark);
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 24px);
+}
+
+.pillar-card {
+  display: flex;
+  padding: clamp(18px, 2.6vw, 28px);
+  flex-direction: column;
+  gap: 12px;
+  border: 6px solid var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.pillar-card--blue {
+  background: linear-gradient(160deg, #d9ecff, #a9d2ff);
+}
+
+.pillar-card--red {
+  background: linear-gradient(160deg, #ffdce6, #ffb3c8);
+}
+
+.pillar-card--green {
+  background: linear-gradient(160deg, #d8f8e4, #a8ebc3);
+}
+
+.pillar-card--yellow {
+  background: linear-gradient(160deg, #fff3bd, #ffe07a);
+}
+
+.pillar-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pillar-card__number {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.pillar-card__emoji {
+  margin-left: auto;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  line-height: 1;
+  filter: drop-shadow(0 6px 6px rgba(27, 37, 65, 0.14));
+}
+
+.pillar-card__title {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.pillar-card__text {
+  color: rgba(27, 37, 65, 0.82);
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
 /* =========================================================
    Shared game layout
    ========================================================= */
@@ -1599,6 +1695,7 @@ ul {
    ========================================================= */
 @media (max-width: 900px) {
   .map-grid,
+  .pillar-grid,
   .passport-layout,
   .robot-layout {
     grid-template-columns: 1fr;

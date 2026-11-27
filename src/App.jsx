@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { EJES, EXHIBITION } from './data/ejesContenidos'
 import { Footer, Header } from './components/Header'
 import VoiceGuide from './components/VoiceGuide'
+import SintesisAnual from './components/SintesisAnual'
 import VisitorPassport from './components/VisitorPassport'
 import HardwareGame from './games/HardwareGame'
 import MouseKeyboardGame from './games/MouseKeyboardGame'
@@ -62,6 +63,18 @@ function App() {
             onComplete={() => handleComplete(eje.id)}
             onBack={() => goTo('map')}
           />
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  if (view === 'sintesis') {
+    return (
+      <div className="app-shell">
+        <Header onReset={handleReset} completed={completed} />
+        <main className="main">
+          <SintesisAnual onBack={() => goTo('map')} />
         </main>
         <Footer />
       </div>
@@ -160,6 +173,25 @@ function App() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="passport-teaser sintesis-teaser">
+            <div className="passport-teaser__icon" aria-hidden="true">
+              📘
+            </div>
+            <div className="passport-teaser__text">
+              <h2 className="passport-teaser__title">Síntesis Anual de Computación</h2>
+              <p className="passport-teaser__sub">
+                Los 4 pilares de la propuesta de Sala Azul, con lectura por voz.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn--huge"
+              onClick={() => goTo('sintesis')}
+            >
+              📖 Leer los pilares
+            </button>
           </div>
 
           <div className="passport-teaser">

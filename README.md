@@ -15,6 +15,7 @@ Proyecto interactivo para la feria del **Colegio Bartolomé Mitre**, pensado par
 - 🎨 **Mini Paint de puntillismo**: canvas con 6 colores, dos tamaños de punto y plantillas.
 - 🤖 **El camino del robot**: cada flecha mueve al robot de a un paso, con 3 niveles crecientes (más obstáculos y una grilla 5x5 final).
 - 🛂 **Pasaporte de Visitante**: avatar con DiceBear API, medallas y confeti con `canvas-confetti`.
+- 📘 **Síntesis Anual de Computación**: los 4 pilares de la propuesta de Sala Azul, con lectura por voz.
 - 🔄 **Reiniciar partida** para pasar rápido de un visitante al siguiente.
 
 ## Estructura
@@ -24,10 +25,12 @@ src/
 ├── components/
 │   ├── GameShell.jsx          # Marco común de los juegos
 │   ├── Header.jsx             # Barra superior y pie institucional
+│   ├── SintesisAnual.jsx      # Pilares de la propuesta con voz
 │   ├── VisitorPassport.jsx    # Credencial con DiceBear + confeti
 │   └── VoiceGuide.jsx         # Robot parlante (Web Speech API)
 ├── data/
-│   └── ejesContenidos.js      # Textos pedagógicos breves por eje
+│   ├── ejesContenidos.js      # Textos pedagógicos breves por eje
+│   └── sintesisAnual.js       # Síntesis anual y sus 4 pilares
 ├── games/
 │   ├── HardwareGame.jsx
 │   ├── MouseKeyboardGame.jsx
