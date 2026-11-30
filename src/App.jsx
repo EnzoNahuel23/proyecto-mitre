@@ -3,6 +3,7 @@ import { EJES, EXHIBITION } from './data/ejesContenidos'
 import { Footer, Header } from './components/Header'
 import VoiceGuide from './components/VoiceGuide'
 import SintesisAnual from './components/SintesisAnual'
+import Galeria from './components/Galeria'
 import VisitorPassport from './components/VisitorPassport'
 import HardwareGame from './games/HardwareGame'
 import MouseKeyboardGame from './games/MouseKeyboardGame'
@@ -75,6 +76,18 @@ function App() {
         <Header onReset={handleReset} completed={completed} />
         <main className="main">
           <SintesisAnual onBack={() => goTo('map')} />
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  if (view === 'galeria') {
+    return (
+      <div className="app-shell">
+        <Header onReset={handleReset} completed={completed} />
+        <main className="main">
+          <Galeria onBack={() => goTo('map')} />
         </main>
         <Footer />
       </div>
@@ -192,6 +205,25 @@ function App() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="passport-teaser galeria-teaser">
+            <div className="passport-teaser__icon" aria-hidden="true">
+              📸
+            </div>
+            <div className="passport-teaser__text">
+              <h2 className="passport-teaser__title">Nuestros momentos en Sala Azul</h2>
+              <p className="passport-teaser__sub">
+                Una selección de fotos de nuestras clases.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn--huge"
+              onClick={() => goTo('galeria')}
+            >
+              📸 Abrir la galería
+            </button>
           </div>
 
           <div className="passport-teaser sintesis-teaser">

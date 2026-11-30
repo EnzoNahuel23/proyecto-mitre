@@ -16,13 +16,27 @@ Proyecto interactivo para la feria del **Colegio Bartolomé Mitre**, pensado par
 - 🤖 **El camino del robot**: cada flecha mueve al robot de a un paso, con 3 niveles crecientes (más obstáculos y una grilla 5x5 final).
 - 🛂 **Pasaporte de Visitante**: avatar con DiceBear API, medallas y confeti con `canvas-confetti`.
 - 📘 **Síntesis Anual de Computación**: los 4 pilares de la propuesta de Sala Azul, con lectura por voz.
+- 📸 **Galería de clases**: 19 fotos optimizadas, visor ampliado con navegación táctil y por teclado.
 - 🔄 **Reiniciar partida** para pasar rápido de un visitante al siguiente.
+
+## Galería de clases
+
+Las fotos de la sección **Nuestros momentos en Sala Azul** fueron revisadas una por una para descartar imágenes con rostros visibles antes de incorporarlas al sitio. Se publican como WebP optimizado en `public/galeria/` y se listan en `src/data/galeria.js`.
+
+Para agregar o cambiar una foto:
+
+1. Optimizala a WebP (máximo 1600 px del lado más largo) y guardá una miniatura de 640 px.
+2. Copiá ambos archivos a `public/galeria/`.
+3. Agregá la entrada correspondiente en `src/data/galeria.js`.
+
+La galería sigue siendo completamente estática: no necesita backend ni servicios externos.
 
 ## Estructura
 
 ```text
 src/
 ├── components/
+│   ├── Galeria.jsx            # Galería de fotos y visor ampliado
 │   ├── GameShell.jsx          # Marco común de los juegos
 │   ├── Header.jsx             # Barra superior y pie institucional
 │   ├── SintesisAnual.jsx      # Pilares de la propuesta con voz
@@ -30,6 +44,7 @@ src/
 │   └── VoiceGuide.jsx         # Robot parlante (Web Speech API)
 ├── data/
 │   ├── ejesContenidos.js      # Textos pedagógicos breves por eje
+│   ├── galeria.js             # Listado y metadatos de las fotos
 │   └── sintesisAnual.js       # Síntesis anual y sus 4 pilares
 ├── games/
 │   ├── HardwareGame.jsx
@@ -38,9 +53,13 @@ src/
 │   └── RobotLogicGame.jsx
 ├── utils/
 │   └── speech.js              # Helper de voz en español
-├── App.jsx                    # Navegación entre mapa, juegos y pasaporte
+├── App.jsx                    # Navegación entre mapa, juegos, galería y pasaporte
 ├── index.css                  # Sistema visual completo
 └── main.jsx
+
+public/
+├── galeria/                   # Fotos WebP optimizadas y miniaturas
+└── robots.txt
 ```
 
 ## Puesta en marcha

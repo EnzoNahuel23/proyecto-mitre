@@ -736,6 +736,263 @@ ul {
   color: var(--blue-dark);
 }
 
+.galeria-teaser {
+  background: linear-gradient(120deg, var(--orange), var(--yellow));
+  color: var(--ink);
+}
+
+.galeria-teaser .passport-teaser__sub {
+  opacity: 0.86;
+}
+
+.galeria-teaser .btn {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* ---------- Galería de clases ---------- */
+.galeria-meta {
+  display: flex;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.galeria-meta .status-pill {
+  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.galeria-card {
+  min-width: 0;
+}
+
+.galeria-card__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 6px solid var(--white);
+  border-radius: clamp(18px, 2.4vw, 26px);
+  background: #dfe8f7;
+  box-shadow: 0 12px 24px rgba(27, 37, 65, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.galeria-card__button::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgba(27, 37, 65, 0.48));
+  content: '';
+  pointer-events: none;
+}
+
+.galeria-card__button:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+  box-shadow: 0 18px 34px rgba(27, 37, 65, 0.24);
+}
+
+.galeria-card__button:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+.galeria-card__button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.galeria-card__button:hover img {
+  transform: scale(1.04);
+}
+
+.galeria-card__number,
+.galeria-card__zoom {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.galeria-card__number {
+  top: 10px;
+  left: 10px;
+  width: 42px;
+  height: 42px;
+  background: rgba(27, 37, 65, 0.86);
+  color: var(--white);
+  font-size: 0.95rem;
+}
+
+.galeria-card__zoom {
+  right: 10px;
+  bottom: 10px;
+  gap: 5px;
+  padding: 8px 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  box-shadow: 0 4px 0 rgba(27, 37, 65, 0.18);
+}
+
+.galeria-note {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 4px dashed rgba(27, 37, 65, 0.16);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---------- Visor de fotos ---------- */
+.lightbox {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  padding: clamp(10px, 2.4vw, 24px);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(10, 16, 35, 0.94);
+  color: var(--white);
+  animation: lightbox-in 0.2s ease-out both;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox__top {
+  display: flex;
+  width: min(1200px, 100%);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox__counter {
+  padding: 8px 16px;
+  border: 3px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  font-weight: 900;
+}
+
+.lightbox__close {
+  display: inline-flex;
+  min-height: 48px;
+  padding: 8px 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  font-weight: 900;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.lightbox__stage {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lightbox__image {
+  display: block;
+  width: auto;
+  max-width: min(100%, 1100px);
+  max-height: calc(100svh - 190px);
+  border: 6px solid var(--white);
+  border-radius: clamp(14px, 2vw, 22px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: clamp(48px, 6vw, 66px);
+  height: clamp(48px, 6vw, 66px);
+  place-items: center;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.26);
+  transform: translateY(-50%);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.lightbox__nav:hover {
+  filter: brightness(1.1);
+}
+
+.lightbox__nav:active {
+  transform: translateY(calc(-50% + 4px));
+}
+
+.lightbox__nav--prev {
+  left: clamp(8px, 1.6vw, 22px);
+}
+
+.lightbox__nav--next {
+  right: clamp(8px, 1.6vw, 22px);
+}
+
+.lightbox__hint {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  font-weight: 700;
+  text-align: center;
+}
+
 /* ---------- Síntesis anual ---------- */
 .sintesis-meta {
   display: flex;
@@ -1702,6 +1959,10 @@ ul {
     grid-template-columns: 1fr;
   }
 
+  .galeria-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero-banner {
     flex-direction: column;
     text-align: center;
@@ -1757,6 +2018,49 @@ ul {
 
   .passport-teaser .btn {
     width: 100%;
+  }
+
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .galeria-card__button {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .galeria-card__number {
+    top: 6px;
+    left: 6px;
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+    font-size: 0.78rem;
+  }
+
+  .galeria-card__zoom {
+    right: 6px;
+    bottom: 6px;
+    padding: 6px 9px;
+    border-width: 2px;
+    font-size: 0.66rem;
+  }
+
+  .lightbox__image {
+    max-height: calc(100svh - 220px);
+    border-width: 4px;
+  }
+
+  .lightbox__nav {
+    width: 46px;
+    height: 46px;
+    border-width: 3px;
+    font-size: 1.35rem;
+  }
+
+  .lightbox__hint {
+    display: none;
   }
 
   .key-grid {
