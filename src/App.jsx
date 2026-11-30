@@ -121,7 +121,7 @@ function App() {
           <div className="hero-banner">
             <div className="hero-banner__content">
               <span className="hero-banner__eyebrow">
-                Feria · Sala Azul · {EXHIBITION.institution}
+                Sala Azul · {EXHIBITION.institution}
               </span>
               <h1 className="hero-banner__title">¡Bienvenidos al Mundo Digital!</h1>
               <p className="hero-banner__text">

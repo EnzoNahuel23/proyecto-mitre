@@ -164,12 +164,6 @@ export default function Galeria({ onBack }) {
       voiceScript={INTRO}
       onBack={onBack}
     >
-      <div className="galeria-meta">
-        <span className="status-pill">📸 {GALERIA.length} fotos</span>
-        <span className="status-pill">🛡️ Fotos revisadas</span>
-        <span className="status-pill">👩‍🏫 Docente a cargo: {EXHIBITION.teacher}</span>
-      </div>
-
       <ul className="galeria-grid">
         {GALERIA.map((photo, index) => (
           <li key={photo.id} className="galeria-card">

@@ -751,19 +751,6 @@ ul {
 }
 
 /* ---------- Galería de clases ---------- */
-.galeria-meta {
-  display: flex;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.galeria-meta .status-pill {
-  font-size: clamp(0.8rem, 1.4vw, 0.98rem);
-}
-
 .galeria-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

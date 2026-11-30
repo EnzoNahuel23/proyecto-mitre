@@ -1,6 +1,6 @@
 # Mundo Digital de Sala Azul
 
-Proyecto interactivo para la feria del **Colegio Bartolomé Mitre**, pensado para que los chicos de 4 y 5 años exploren los contenidos trabajados durante el año.
+Proyecto interactivo del **Colegio Bartolomé Mitre**, pensado para que los chicos de 4 y 5 años exploren los contenidos trabajados durante el año.
 
 **Docente a cargo:** Enzo Nahuel Carnero
 
@@ -108,7 +108,7 @@ No. Todo corre en el navegador:
 - 🛂 Los avatares de **DiceBear** son una API pública, sin token. Requieren internet; si fallan, el diploma muestra un emoji de respaldo.
 - 🏅 Las medallas viven en la memoria de la página. Se reinician al recargar o con **Reiniciar partida**; eso es igual en local y en Netlify.
 
-## Modo feria
+## Modo muestra
 
 - La voz necesita un navegador con Web Speech API (Chrome o Edge funcionan bien) y el volumen del equipo activado.
 - Los botones están pensados para pantallas táctiles y proyectores: son grandes y tienen alto contraste.
