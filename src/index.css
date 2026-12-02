@@ -752,15 +752,21 @@ ul {
 
 /* ---------- Galería de clases ---------- */
 .galeria-grid {
-  columns: 4;
-  column-gap: clamp(10px, 2vw, 20px);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.galeria-column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(10px, 2vw, 20px);
 }
 
 .galeria-card {
   min-width: 0;
-  margin-bottom: clamp(10px, 2vw, 20px);
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .galeria-card__button {
@@ -1946,10 +1952,6 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .galeria-grid {
-    columns: 3;
-  }
-
   .hero-banner {
     flex-direction: column;
     text-align: center;
@@ -2007,13 +2009,9 @@ ul {
     width: 100%;
   }
 
-  .galeria-grid {
-    columns: 2;
-    column-gap: 10px;
-  }
-
-  .galeria-card {
-    margin-bottom: 10px;
+  .galeria-grid,
+  .galeria-column {
+    gap: 10px;
   }
 
   .galeria-card__button {

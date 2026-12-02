@@ -7,6 +7,32 @@ import { GALERIA } from '../data/galeria'
 const INTRO =
   'Una galería con momentos de nuestras clases en Sala Azul. Tocá una foto para verla grande y usá las flechas para recorrerla.'
 
+const getColumnCount = () => {
+  if (typeof window === 'undefined') return 4
+  if (window.matchMedia('(max-width: 620px)').matches) return 2
+  if (window.matchMedia('(max-width: 900px)').matches) return 3
+  return 4
+}
+
+function useColumnCount() {
+  const [count, setCount] = useState(getColumnCount)
+
+  useEffect(() => {
+    const queries = [
+      window.matchMedia('(max-width: 620px)'),
+      window.matchMedia('(max-width: 900px)'),
+    ]
+    const update = () => setCount(getColumnCount())
+
+    queries.forEach((query) => query.addEventListener('change', update))
+    return () => {
+      queries.forEach((query) => query.removeEventListener('change', update))
+    }
+  }, [])
+
+  return count
+}
+
 function Lightbox({ index, onClose, onPrevious, onNext }) {
   const closeButtonRef = useRef(null)
   const touchStartX = useRef(null)
@@ -111,6 +137,12 @@ export default function Galeria({ onBack }) {
   const [openIndex, setOpenIndex] = useState(null)
   const lastTriggerRef = useRef(null)
   const isOpen = openIndex !== null
+  const columnCount = useColumnCount()
+
+  const columns = Array.from({ length: columnCount }, () => [])
+  GALERIA.forEach((photo, index) => {
+    columns[index % columnCount].push({ photo, index })
+  })
 
   const closeLightbox = useCallback(() => {
     setOpenIndex(null)
@@ -164,36 +196,44 @@ export default function Galeria({ onBack }) {
       voiceScript={INTRO}
       onBack={onBack}
     >
-      <ul className="galeria-grid">
-        {GALERIA.map((photo, index) => (
-          <li key={photo.id} className="galeria-card">
-            <button
-              type="button"
-              className="galeria-card__button"
-              onClick={(event) => openLightbox(index, event)}
-              aria-label={`Ampliar la foto ${photo.number} de ${GALERIA.length}`}
-            >
-              <img
-                src={photo.thumb}
-                srcSet={`${photo.thumb} ${Math.round(photo.width * 0.4)}w, ${photo.src} ${photo.width}w`}
-                sizes="(max-width: 620px) 50vw, (max-width: 900px) 33vw, 25vw"
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt}
-                loading={index < 8 ? 'eager' : 'lazy'}
-                fetchPriority={index < 4 ? 'high' : 'auto'}
-                decoding="async"
-              />
-              <span className="galeria-card__number" aria-hidden="true">
-                {String(photo.number).padStart(2, '0')}
-              </span>
-              <span className="galeria-card__zoom" aria-hidden="true">
-                🔍 Ampliar
-              </span>
-            </button>
-          </li>
+      <div className="galeria-grid" role="list">
+        {columns.map((items, columnIndex) => (
+          <div
+            key={columnIndex}
+            className="galeria-column"
+            role="presentation"
+          >
+            {items.map(({ photo, index }) => (
+              <div key={photo.id} className="galeria-card" role="listitem">
+                <button
+                  type="button"
+                  className="galeria-card__button"
+                  onClick={(event) => openLightbox(index, event)}
+                  aria-label={`Ampliar la foto ${photo.number} de ${GALERIA.length}`}
+                >
+                  <img
+                    src={photo.thumb}
+                    srcSet={`${photo.thumb} ${Math.round(photo.width * 0.4)}w, ${photo.src} ${photo.width}w`}
+                    sizes="(max-width: 620px) 50vw, (max-width: 900px) 33vw, 25vw"
+                    width={photo.width}
+                    height={photo.height}
+                    alt={photo.alt}
+                    loading={index < 8 ? 'eager' : 'lazy'}
+                    fetchPriority={index < 4 ? 'high' : 'auto'}
+                    decoding="async"
+                  />
+                  <span className="galeria-card__number" aria-hidden="true">
+                    {String(photo.number).padStart(2, '0')}
+                  </span>
+                  <span className="galeria-card__zoom" aria-hidden="true">
+                    🔍 Ampliar
+                  </span>
+                </button>
+              </div>
+            ))}
+          </div>
         ))}
-      </ul>
+      </div>
 
       <p className="galeria-note">
         🖐️ Tocá una foto para verla grande. Podés pasar a la siguiente con las
