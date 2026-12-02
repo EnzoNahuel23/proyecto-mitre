@@ -16,7 +16,7 @@ Proyecto interactivo del **Colegio Bartolomé Mitre**, pensado para que los chic
 - 🤖 **El camino del robot**: cada flecha mueve al robot de a un paso, con 3 niveles crecientes (más obstáculos y una grilla 5x5 final).
 - 🛂 **Pasaporte de Visitante**: avatar con DiceBear API, medallas y confeti con `canvas-confetti`.
 - 📘 **Síntesis Anual de Computación**: los 4 pilares de la propuesta de Sala Azul, con lectura por voz.
-- 📸 **Galería de clases**: 19 fotos optimizadas, visor ampliado con navegación táctil y por teclado.
+- 📸 **Galería de clases**: 65 fotos optimizadas, visor ampliado con navegación táctil y por teclado.
 - 🔄 **Reiniciar partida** para pasar rápido de un visitante al siguiente.
 
 ## Galería de clases
